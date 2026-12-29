@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+# hinários hold lyrics: never commit them, except the invented example
+*.pdf
+*.lvr
+!public/example.lvr

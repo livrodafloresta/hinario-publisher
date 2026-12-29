@@ -1,0 +1,16 @@
+/**
+ * Duplex-specific @page rules: mirrored margins with gutter for binding.
+ * Load this in addition to print.css when isDuplex is true.
+ */
+
+@page :left {
+  /* outside=left edge, inside=gutter at the right edge */
+  margin-left: 14mm;
+  margin-right: 22mm;
+}
+
+@page :right {
+  /* outside=right edge, inside=gutter at the left edge */
+  margin-left: 22mm;
+  margin-right: 14mm;
+}

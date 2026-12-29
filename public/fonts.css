@@ -1,0 +1,70 @@
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/0QI8MX1D_JOuMw_hLdO6T2wV9KnW-MoFkqg.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/0QI6MX1D_JOuGQbT0gvTJPa787weuyJG.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/0QI6MX1D_JOuGQbT0gvTJPa787zAvCJG.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/0QI6MX1D_JOuGQbT0gvTJPa787z5vCJG.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ijwAs572Xtc6ZYQws9YVwnNDZpDyNjGolS673tpRgAct.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("./fonts/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuSJm5ww.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuFpm5ww.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuJJm5ww.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuyJ65ww.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymu8Z65ww.woff2") format("woff2");
+}

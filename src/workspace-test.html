@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  Dev-only test parent for ?embedded=workspace (not a build input, never deployed).
+  `npm run dev`, then open /src/workspace-test.html. Protocol: README.md,
+  "Embedded in the editor workspace".
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Workspace embed test</title>
+    <style>
+      body { margin: 0; font: 13px system-ui; display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+      header, pre { margin: 0; padding: 6px 10px; background: #eee; }
+      pre { max-height: 25vh; overflow: auto; }
+      iframe { border: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="load">Post example.lvr</button>
+      <button id="load-a4">Post with settings {pageSize: "A4"}</button>
+    </header>
+    <iframe id="frame" src="/app.html?lang=en&embedded=workspace"></iframe>
+    <pre id="log"></pre>
+    <script type="module">
+      const frame = document.getElementById("frame");
+      const log = (line) => (document.getElementById("log").textContent += line + "\n");
+      window.received = [];
+      window.addEventListener("message", (event) => {
+        if (event.source !== frame.contentWindow) return;
+        window.received.push(event.data);
+        log("<- " + JSON.stringify(event.data));
+      });
+      async function post(settings) {
+        const text = await (await fetch("/example.lvr")).text();
+        frame.contentWindow.postMessage({ type: "lvr-load", text, settings }, location.origin);
+        log("-> lvr-load (" + text.length + " chars" + (settings ? ", " + JSON.stringify(settings) : "") + ")");
+      }
+      document.getElementById("load").onclick = () => post();
+      document.getElementById("load-a4").onclick = () => post({ pageSize: "A4" });
+    </script>
+  </body>
+</html>

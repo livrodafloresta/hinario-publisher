@@ -1,0 +1,4 @@
+/* 296.8mm = 0.2mm under ISO A4 — avoids extra blank sheets in Safari (macOS). */
+@page {
+  size: 210mm 296.8mm;
+}

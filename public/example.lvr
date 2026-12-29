@@ -1,0 +1,512 @@
+{
+ "hinario": {
+  "title": "Hinário de Exemplo",
+  "recebidopor": "Autora de Exemplo"
+ },
+ "songs": [
+  {
+   "hnumero": "1",
+   "title": "Folha Em Branco",
+   "recebidopor": "Autora de Exemplo",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "A folha estava em branco"
+      },
+      {
+       "t": "Na mesa a esperar"
+      },
+      {
+       "t": "Chegou a primeira linha"
+      },
+      {
+       "t": "E a tinta a brilhar"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Quem abre este caderno",
+       "r": "1"
+      },
+      {
+       "t": "Encontra um exemplo",
+       "r": "1"
+      },
+      {
+       "t": "De como as palavras",
+       "r": "1"
+      },
+      {
+       "t": "Se arrumam no papel",
+       "r": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hnumero": "2",
+   "title": "As Barras",
+   "recebidopor": "Autora de Exemplo",
+   "notation": "Valsa",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "Uma barra ao lado",
+       "r": "1"
+      },
+      {
+       "t": "Repete este par",
+       "r": "1",
+       "s": true
+      },
+      {
+       "t": "Outra barra começa",
+       "r": "1"
+      },
+      {
+       "t": "No mesmo lugar",
+       "r": "1"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Aqui são duas barras",
+       "r": "2"
+      },
+      {
+       "t": "A de dentro parou",
+       "r": "2",
+       "s": true
+      },
+      {
+       "t": "A de fora continua",
+       "r": "2"
+      },
+      {
+       "t": "Até onde chegou",
+       "r": "2"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Agora as duas param",
+       "r": "2"
+      },
+      {
+       "t": "No mesmo lugar",
+       "r": "2",
+       "s": true,
+       "sdepth": 2
+      },
+      {
+       "t": "E as duas recomeçam",
+       "r": "2"
+      },
+      {
+       "t": "Para terminar",
+       "r": "2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hnumero": "3",
+   "title": "Três Vezes",
+   "recebidopor": "Autora de Exemplo",
+   "ofereceupara": "Quem imprime",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "Três barras na margem",
+       "r": "3"
+      },
+      {
+       "t": "Três vezes contar",
+       "r": "3"
+      },
+      {
+       "t": "Depois ficam duas",
+       "r": "2"
+      },
+      {
+       "t": "Depois uma só",
+       "r": "1"
+      },
+      {
+       "t": "E a linha sem barra"
+      },
+      {
+       "t": "Descansa no fim"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hnumero": "4",
+   "title": "O Intervalo",
+   "recebidopor": "Autora de Exemplo",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "A barra vai descendo",
+       "r": "1"
+      },
+      {
+       "t": "Sem querer parar",
+       "r": "1"
+      },
+      {
+       "t": "Passou o intervalo",
+       "r": "1",
+       "p": true
+      },
+      {
+       "t": "E segue a marcar",
+       "r": "1"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Esta estrofe é curta"
+      },
+      {
+       "t": "E mostra o final"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hnumero": "5",
+   "title": "O Caminho Comprido",
+   "recebidopor": "Autora de Exemplo",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "O caminho é comprido"
+      },
+      {
+       "t": "Não cabe num olhar"
+      },
+      {
+       "t": "A página termina"
+      },
+      {
+       "t": "E é preciso virar"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Virando esta folha",
+       "r": "1"
+      },
+      {
+       "t": "O caminho seguiu",
+       "r": "1"
+      },
+      {
+       "t": "A linha de baixo",
+       "r": "1"
+      },
+      {
+       "t": "Em cima surgiu",
+       "r": "1"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Passei pela ponte"
+      },
+      {
+       "t": "Passei pelo portão"
+      },
+      {
+       "t": "Contei cada passo"
+      },
+      {
+       "t": "Com lápis na mão"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "A pedra na estrada",
+       "r": "1"
+      },
+      {
+       "t": "Ficou para trás",
+       "r": "1"
+      },
+      {
+       "t": "Quem anda sem pressa",
+       "r": "1"
+      },
+      {
+       "t": "Caminha em paz",
+       "r": "1"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "O vento da tarde"
+      },
+      {
+       "t": "Mudou de lugar"
+      },
+      {
+       "t": "Levou o meu mapa"
+      },
+      {
+       "t": "Deixou-me a cantar"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Sem mapa na mão",
+       "r": "1"
+      },
+      {
+       "t": "Eu olho o chão",
+       "r": "1"
+      },
+      {
+       "t": "As marcas antigas",
+       "r": "1"
+      },
+      {
+       "t": "Me dão direção",
+       "r": "1"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Cheguei numa curva"
+      },
+      {
+       "t": "Parei para ver"
+      },
+      {
+       "t": "Metade da estrada"
+      },
+      {
+       "t": "Faltava fazer"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Metade da estrada",
+       "r": "2"
+      },
+      {
+       "t": "Metade do dia",
+       "r": "2"
+      },
+      {
+       "t": "Metade da folha",
+       "r": "2"
+      },
+      {
+       "t": "Ainda vazia",
+       "r": "2"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Subi a ladeira"
+      },
+      {
+       "t": "Desci devagar"
+      },
+      {
+       "t": "A sombra comprida"
+      },
+      {
+       "t": "Foi me acompanhar"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "A noite chegando",
+       "r": "1"
+      },
+      {
+       "t": "A luz se acendeu",
+       "r": "1"
+      },
+      {
+       "t": "A última página",
+       "r": "1"
+      },
+      {
+       "t": "Então apareceu",
+       "r": "1"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Contei estas linhas"
+      },
+      {
+       "t": "Voltei a contar"
+      },
+      {
+       "t": "São tantas estrofes"
+      },
+      {
+       "t": "Para paginar"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "O caminho é comprido",
+       "r": "1"
+      },
+      {
+       "t": "Mas chega ao final",
+       "r": "1"
+      },
+      {
+       "t": "A folha termina",
+       "r": "1"
+      },
+      {
+       "t": "No ponto final",
+       "r": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hnumero": "5a",
+   "title": "Número Com Letra",
+   "recebidopor": "Autora de Exemplo",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "Um número com letra"
+      },
+      {
+       "t": "Também tem lugar"
+      },
+      {
+       "t": "A ordem do arquivo"
+      },
+      {
+       "t": "É a que vai contar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hnumero": "6",
+   "title": "A Notação",
+   "recebidopor": "Autora de Exemplo",
+   "notation": "Marcha",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "Uma nota na margem",
+       "lnotation": "M"
+      },
+      {
+       "t": "Indica quem vai cantar"
+      },
+      {
+       "t": "Depois a outra parte",
+       "r": "1",
+       "lnotation": "F"
+      },
+      {
+       "t": "Responde no lugar",
+       "r": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hnumero": "7",
+   "title": "Contracapa",
+   "recebidopor": "Autora de Exemplo",
+   "words": [
+    {
+     "l": [
+      {
+       "t": "Fechando o caderno"
+      },
+      {
+       "t": "Conferindo o corte"
+      },
+      {
+       "t": "As folhas em ordem",
+       "r": "1"
+      },
+      {
+       "t": "De ponta a ponta",
+       "r": "1"
+      }
+     ]
+    },
+    {
+     "l": [
+      {
+       "t": "Este é só um exemplo"
+      },
+      {
+       "t": "Escrito para testar"
+      },
+      {
+       "t": "Agora abra o seu",
+       "r": "1"
+      },
+      {
+       "t": "E mande imprimir",
+       "r": "1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

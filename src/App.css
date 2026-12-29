@@ -1,0 +1,1799 @@
+/* Same palette as the web editor (lvr-editor/src/elements/lvr-hinario-editor.css) */
+:root {
+  --hp-bg: #f8f8f8;
+  --hp-surface: #f8fafc;
+  --hp-card: #ffffff;
+  --hp-border: #e2e8f0;
+  --hp-text: #0f172a;
+  --hp-text-muted: #64748b;
+  --hp-accent: #334155;
+  --hp-accent-soft: #94a3b8;
+  --hp-accent-on: #ffffff;
+  --hp-header-bg: #ffffff;
+  --hp-header-text: #0f172a;
+  --hp-intro-bg: #ffffff;
+  --hp-intro-text: #0f172a;
+  --hp-shadow: rgba(15, 23, 42, 0.08);
+  /* The app's gold: what wants a click now. */
+  --hp-active: #ffd564;
+  --hp-active-hover: #f5c842;
+  --hp-active-on: #0f172a;
+  --hp-danger: #b91c1c;
+  /* Behind the paper in the preview, as in the editor's preview column. */
+  --hp-preview: #e9edf2;
+  --hp-paper-shadow: 0 6px 22px rgba(15, 23, 42, 0.12);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f8f8;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.hinario-publisher {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: transparent;
+}
+
+.hinario-publisher__container {
+  width: min(1200px, calc(100% - 3rem));
+  max-width: 1200px;
+  margin: 1.5rem auto 2rem;
+  min-height: calc(100vh - 5.5rem);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Desktop: extend sidebar background to full page height (incl. footer) */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .hinario-publisher__container {
+    --hp-sidebar-w: clamp(260px, 36vw, 320px);
+    background: linear-gradient(
+      to right,
+      var(--hp-surface) 0,
+      var(--hp-surface) var(--hp-sidebar-w),
+      var(--hp-border) var(--hp-sidebar-w),
+      var(--hp-border) calc(var(--hp-sidebar-w) + 1px),
+      #ffffff var(--hp-sidebar-w),
+      #ffffff 100%
+    );
+  }
+}
+
+.hinario-publisher__header {
+  padding: 1.25rem 1.5rem;
+  background: var(--hp-header-bg);
+  color: var(--hp-header-text);
+  border-bottom: 1px solid var(--hp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+
+.hinario-publisher__header h1 {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--hp-header-text);
+}
+
+.hinario-publisher__lead {
+  margin: 0;
+  max-width: 46rem;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--hp-header-text);
+  opacity: 0.85;
+}
+
+.hinario-publisher__lead-hint {
+  padding: 0.05em 0.35em;
+  font-weight: 500;
+  color: #1e293b;
+  background: #ffd564;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hinario-publisher__lead a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .hinario-publisher__header {
+    padding: 1rem 1.1rem;
+  }
+
+  .hinario-publisher__header h1 {
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+}
+
+.hinario-publisher__intro {
+  padding: 1.5rem 1.5rem 1.15rem;
+  background: var(--hp-intro-bg);
+  color: var(--hp-intro-text);
+  border-bottom: 1px solid var(--hp-border);
+  font-size: 20px;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.hinario-publisher__intro h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  color: var(--hp-text);
+}
+
+.hinario-publisher__intro p {
+  margin: 0.35rem 0;
+}
+
+.hinario-publisher__intro-label {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.hinario-publisher__intro-steps {
+  margin: 0.5rem 0 0;
+  line-height: 1.45;
+}
+
+.hinario-publisher__intro-steps-detail {
+  display: block;
+  margin-top: 0.35rem;
+  padding-left: 1.35rem;
+}
+
+.hinario-publisher__howto-link {
+  text-align: right;
+  margin-top: auto;
+  align-self: flex-end;
+  /* Align with header language switch ("Português") which is right: 1rem. */
+  margin-right: -0.5rem;
+}
+
+.hinario-publisher__howto-anchor {
+  color: #0f172a;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hinario-publisher__howto-anchor:hover {
+  text-decoration: none;
+}
+
+@media (max-width: 520px) {
+  .hinario-publisher__howto-link {
+    margin-top: 0.75rem;
+  }
+}
+
+.browser-ampel {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+.browser-ampel--yellow {
+  background: #fefce8;
+  border-color: #f59e0b;
+  color: #854d0e;
+}
+
+.browser-ampel--red {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.hinario-publisher__intro ol {
+  margin: 0.25rem 0 0.5rem 1.25rem;
+  padding: 0;
+}
+
+.hinario-publisher__intro li {
+  margin: 0.15rem 0;
+}
+
+.hinario-publisher__intro-note {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--hp-text-muted);
+}
+
+.hinario-publisher__layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  /* Sidebar above preview in paint order so tooltips/overlap win */
+  position: relative;
+}
+
+/*
+ * Desktop: side-by-side.
+ * Use pointer/hover to avoid "phone landscape" being treated as desktop width.
+ */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .hinario-publisher__layout {
+    grid-template-columns: var(--hp-sidebar-w) 1fr;
+    grid-template-rows: 1fr;
+    align-items: stretch;
+  }
+}
+
+/* Mobile: stacked — preview shrinks so settings stay usable */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .hinario-publisher__layout {
+    /* Let the document scroll; don't force internal split panes */
+    min-height: 0;
+    grid-template-rows: auto auto;
+  }
+}
+
+.settings-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.print-preview-pane {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .settings-panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .print-preview-pane {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.hinario-publisher__container > .site-footer {
+  margin-top: auto;
+}
+
+.site-footer {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  background: #ffffff;
+  border-top: 1px solid var(--hp-border);
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+.site-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 14px;
+}
+
+.site-footer__line {
+  margin: 0;
+  text-align: center;
+  color: #0f172a;
+}
+
+.site-footer__line a {
+  color: #0f172a;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__line a:hover {
+  text-decoration: none;
+}
+
+.site-footer__sep {
+  color: #cbd5e1;
+  user-select: none;
+}
+
+/* Settings panel — z-index above preview so duplex tooltip is not covered */
+.settings-panel {
+  flex-shrink: 0;
+  padding: 0.85rem;
+  background: var(--hp-surface);
+  border-right: 1px solid var(--hp-border);
+  overflow-y: auto;
+  overflow-x: visible;
+  position: relative;
+  z-index: 9000;
+  isolation: isolate;
+}
+
+/* Sliders and checkboxes in slate, as in the web editor. */
+.settings-panel input {
+  accent-color: var(--hp-accent);
+}
+
+@media (min-width: 769px) {
+  .settings-panel {
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--hp-border);
+    /* On mobile, avoid trapping settings in its own scroll container */
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.settings-panel__section {
+  margin-bottom: 0;
+}
+
+.settings-panel__card {
+  background: var(--hp-card);
+  border-radius: 12px;
+  padding: 1rem 1rem 1.1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 1px 4px var(--hp-shadow);
+  border: 1px solid var(--hp-border);
+  position: relative;
+  z-index: 0;
+  overflow: visible;
+}
+
+.settings-panel__card-title {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--hp-border);
+  font-size: 1.02rem;
+  font-weight: 650;
+  color: var(--hp-text);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-panel__accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 8px;
+}
+
+.settings-panel__accordion-trigger:hover .settings-panel__card-title--accordion {
+  color: var(--hp-accent);
+}
+
+.settings-panel__accordion-trigger:focus-visible {
+  outline: 2px solid var(--hp-accent);
+  outline-offset: 2px;
+}
+
+.settings-panel__card-title--accordion {
+  flex: 1;
+  margin: 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--hp-border);
+  pointer-events: none;
+}
+
+.settings-panel__accordion-chevron {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-bottom: 0.65rem;
+  border-right: 2px solid var(--hp-text);
+  border-bottom: 2px solid var(--hp-text);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  opacity: 0.65;
+}
+
+.settings-panel__accordion-chevron--open {
+  transform: rotate(45deg);
+}
+
+.settings-panel__accordion-panel {
+  padding-top: 0.15rem;
+}
+
+.sidebar-print__label--with-info {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.25rem;
+}
+
+/*
+ * Section step index — not a pill: compact square ring so it reads as order,
+ * not as the same control type as sidebar-pill (rounded chips).
+ */
+.settings-panel__card-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.2rem;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--hp-accent) 10%, var(--hp-card));
+  color: var(--hp-accent);
+  border: 1.5px solid var(--hp-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.settings-panel__section--upload {
+  margin-bottom: 0.75rem;
+}
+
+.settings-panel__below-upload--locked {
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.settings-panel__section--page-layout {
+  margin-top: 0;
+}
+
+/* Sidebar buttons: 90% width; disabled = lighter (not dark + opacity). */
+.sidebar-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--hp-active-on);
+  background: var(--hp-active);
+  border: 1px solid var(--hp-active);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar-btn:hover:not(:disabled) {
+  background: var(--hp-active-hover);
+  border-color: var(--hp-active-hover);
+}
+
+.sidebar-btn:disabled {
+  cursor: not-allowed;
+  color: #cbd5e1;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 2px dashed color-mix(in srgb, var(--hp-border) 85%, #94a3b8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Read as inactive control, not as an info card */
+.sidebar-btn.sidebar-btn--block:disabled {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sidebar-btn--block {
+  width: 90%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sidebar-btn--with-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Keep accent look while busy (upload / build) so spinner stays visible */
+.sidebar-btn.sidebar-btn--busy:disabled {
+  color: var(--hp-active-on);
+  background: var(--hp-active);
+  border: 1px solid var(--hp-active);
+  box-shadow: none;
+  cursor: wait;
+  opacity: 0.92;
+}
+
+.sidebar-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Page ordering: two compact cards side by side */
+.ordering-cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.ordering-cards > .ordering-card,
+.ordering-cards > .sidebar-print__cut-stack-host {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sidebar-print__cut-stack-host .ordering-card {
+  flex: 1;
+  min-height: 0;
+}
+
+.ordering-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  padding: 0.32rem 0.3rem 0.4rem;
+  font-family: inherit;
+  text-align: center;
+  background: var(--hp-card);
+  border: 2px solid var(--hp-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+  box-shadow: 0 1px 2px var(--hp-shadow);
+}
+
+.ordering-card:hover:not(:disabled) {
+  border-color: var(--hp-accent-soft);
+  background: var(--hp-bg);
+}
+
+.ordering-card:focus-visible {
+  outline: 2px solid var(--hp-accent);
+  outline-offset: 2px;
+}
+
+.ordering-card--selected {
+  border-color: var(--hp-active);
+  box-shadow: 0 0 0 1px var(--hp-active);
+}
+
+.ordering-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ordering-card__title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--hp-text);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+  pointer-events: none;
+  text-align: center;
+  width: 100%;
+}
+
+.ordering-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  margin-bottom: 0.2rem;
+  width: 100%;
+  pointer-events: none;
+}
+
+.ordering-card__title--inline {
+  margin-bottom: 0;
+  width: auto;
+  pointer-events: none;
+}
+
+.ordering-card--cut-stack .ordering-card__title-row,
+.ordering-card--sequential .ordering-card__title-row {
+  pointer-events: auto;
+}
+
+.ordering-card--sequential {
+  align-items: stretch;
+  padding: 0.28rem 0.25rem 0.32rem;
+  overflow: visible;
+}
+
+.ordering-card--cut-stack {
+  align-items: stretch;
+  padding: 0.28rem 0.25rem 0.32rem;
+  overflow: visible;
+  position: relative;
+  z-index: 0;
+}
+
+.ordering-card__img--compact {
+  max-width: 64px;
+  max-height: 64px;
+}
+
+.ordering-card__img {
+  display: block;
+  /* Force a real rendered box. Some SVGs use width/height="100%", which can
+     otherwise result in missing/intrinsically 0px sizing inside <img>. */
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* Center SVG in full-width row (stretch card would otherwise offset artwork) */
+.ordering-card__figure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.sidebar-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.65rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.15;
+  color: var(--hp-accent);
+  background: var(--hp-card);
+  border: 1px solid var(--hp-accent-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+button.sidebar-pill {
+  appearance: none;
+  margin: 0;
+}
+
+.sidebar-pill:hover:not(:disabled) {
+  background: var(--hp-accent);
+  color: var(--hp-accent-on);
+  border-color: var(--hp-accent);
+}
+
+.sidebar-pill--active {
+  background: var(--hp-accent);
+  color: var(--hp-accent-on);
+  border-color: var(--hp-accent);
+}
+
+/* Fixed choice (not a button): same look as active pill */
+.sidebar-pill--fixed {
+  cursor: default;
+  pointer-events: none;
+}
+
+.sidebar-pill:disabled {
+  cursor: not-allowed;
+  color: #94a3b8;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+
+.sidebar-print__field {
+  margin-bottom: 1rem;
+}
+
+.sidebar-print__label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+  color: var(--hp-text);
+  font-weight: 700;
+}
+
+.sidebar-print__static {
+  margin: 0.15rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hp-text);
+}
+
+.sidebar-print__hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--hp-text-muted);
+  line-height: 1.35;
+}
+
+.sidebar-print__check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--hp-text);
+  cursor: pointer;
+}
+
+.sidebar-print__check input {
+  margin: 0;
+}
+
+.sidebar-print__check-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.sidebar-print__field--duplex,
+.sidebar-print__field--page-ordering,
+.sidebar-print__field--paper-size {
+  overflow: visible;
+  position: relative;
+}
+
+/* Cut & Stack host: row cell + flyout anchor */
+.sidebar-print__cut-stack-host {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  z-index: 5;
+}
+
+.sidebar-print__cut-stack-flyout {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--hp-text);
+  background: var(--hp-card);
+  border: 1px solid var(--hp-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+
+/* Portal + fixed: draws above iframe; geometry set inline (down–left from “i”) */
+.sidebar-print__cut-stack-flyout--portal {
+  max-width: calc(100vw - 8px);
+}
+
+.sidebar-print__info-wrap {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.12em;
+  white-space: nowrap;
+  vertical-align: baseline;
+  cursor: default;
+}
+
+.sidebar-print__info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 10% smaller than previous 0.95rem */
+  width: 0.855rem;
+  height: 0.855rem;
+  margin-left: 0.06em;
+  vertical-align: 0.08em;
+  border: none;
+  border-radius: 0;
+  color: #94a3b8;
+  line-height: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.sidebar-print__info-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.sidebar-print__info-wrap:hover .sidebar-print__info-icon {
+  color: var(--hp-accent);
+}
+
+/* Shown only while pointer is over the “i” (mouse leave hides) */
+.sidebar-print__info-tooltip {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  margin-top: 6px;
+  box-sizing: border-box;
+  min-width: 14rem;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: 0.5rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--hp-text);
+  background: var(--hp-card);
+  border: 1px solid var(--hp-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  z-index: 30;
+  text-align: left;
+  white-space: normal;
+}
+
+/* Portal-rendered tooltip: centered in sidebar, above iframe */
+.sidebar-print__info-tooltip--centered {
+  position: fixed;
+  z-index: 10000;
+}
+
+.sidebar-print__check--disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.sidebar-print__build {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar-print__build-stats {
+  width: 72%;
+  max-width: 100%;
+  margin-bottom: 0.35rem;
+  padding: 0.45rem 0.6rem 0.5rem 0.75rem;
+  background: color-mix(in srgb, var(--hp-accent) 6%, var(--hp-card));
+  border: none;
+  border-left: 4px solid var(--hp-accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.78rem;
+  box-shadow: 0 1px 2px var(--hp-shadow);
+}
+
+.sidebar-print__build-stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.sidebar-print__build-stats-row + .sidebar-print__build-stats-row {
+  border-top: 1px dashed color-mix(in srgb, var(--hp-border) 70%, transparent);
+  margin-top: 0.25rem;
+  padding-top: 0.3rem;
+}
+
+.sidebar-print__build-stats-label {
+  color: var(--hp-text-muted);
+  font-weight: 500;
+}
+
+.sidebar-print__build-stats-value {
+  font-weight: 700;
+  color: var(--hp-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-print__radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.sidebar-print__radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #0f172a;
+}
+
+.sidebar-print__radio input {
+  margin-top: 0.1rem;
+}
+
+.sidebar-print__radio-text {
+  flex: 1;
+}
+
+.sidebar-print__pdf-warning {
+  width: 100%;
+  max-width: 100%;
+  margin: 0.35rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #b91c1c;
+  text-align: left;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  list-style: none;
+}
+
+.sidebar-print__pdf-warning li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.sidebar-print__pdf-warning + .sidebar-print__pdf-warning li {
+  margin-top: 0.25rem;
+}
+
+.sidebar-print__pdf-warning-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: #fecaca;
+  color: #b91c1c;
+  font-size: 0.65rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.sidebar-print__pdf-warning-icon--triangle {
+  /* Lucide-like outline triangle in the same red family */
+  border-radius: 0;
+  background: transparent;
+  color: #b91c1c;
+  clip-path: none;
+  font-weight: 400;
+  margin-top: 0;
+}
+
+.sidebar-print__pdf-warning-icon--triangle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sidebar-print__pdf-warning-text {
+  flex: 1;
+}
+
+.sidebar-print__pdf-warning-heading-text {
+  flex: 1;
+}
+
+/* Indent numbered items (with red circle) under the “Important settings” paragraph. */
+.sidebar-print__pdf-warning--numbered {
+  padding-left: 0.25rem;
+}
+
+.sidebar-print__pdf-warning-spacer {
+  /* Creates a “blank line” between paragraphs in the warning box. */
+  flex: none;
+  height: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-print__pdf-warning--numbered .sidebar-print__pdf-warning-text {
+  font-weight: 400;
+}
+
+/* Json source selector */
+.json-source-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.json-source-selector .sidebar-btn--block {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.json-source-selector__example-wrap {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.json-source-selector__example-link {
+  color: var(--hp-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.json-source-selector__example-link:hover {
+  color: color-mix(in srgb, var(--hp-accent) 80%, #000);
+}
+
+.json-source-selector__input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.json-source-selector__error {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--hp-danger);
+}
+
+.json-source-selector__info {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.9rem;
+  color: #334155;
+  text-align: center;
+  align-self: stretch;
+  width: 100%;
+}
+
+.json-source-selector__info p {
+  margin: 0.35rem 0;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.json-source-selector__info strong {
+  font-size: 1rem;
+  display: block;
+}
+
+.json-source-selector__filename {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Layout controls */
+.layout-controls__field {
+  margin-bottom: 0.75rem;
+}
+
+.layout-controls__field:last-child {
+  margin-bottom: 0;
+}
+
+.layout-controls__field label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  color: var(--hp-text);
+  font-weight: 700;
+}
+
+.layout-controls__field input[type="range"] {
+  width: 100%;
+  max-width: 120px;
+  vertical-align: middle;
+}
+
+.layout-controls__value {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--hp-text-muted);
+}
+
+.layout-controls__label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  color: var(--hp-text);
+}
+
+.layout-controls__pills {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Same spacing as .sidebar-print__check (Prepare for double-sided…) */
+.layout-controls__check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hp-text);
+  cursor: pointer;
+  margin: 0;
+}
+
+.layout-controls__check input {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Explicit gap: flex gap is ignored by some engines between checkbox and text */
+.layout-controls__check--cut-marks input[type="checkbox"] {
+  margin-inline-end: 0.625rem;
+}
+
+.layout-controls__check-text {
+  line-height: 1.4;
+  padding-inline-start: 0.125rem;
+}
+
+.sidebar-print__field--cut-marks-tip {
+  position: relative;
+  overflow: visible;
+}
+
+/* Spinner (Build / preview loading) */
+.hp-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.hp-spinner__ring {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid color-mix(in srgb, var(--hp-accent) 28%, transparent);
+  border-top-color: var(--hp-accent);
+  border-radius: 50%;
+  animation: hp-spinner-rotate 0.65s linear infinite;
+}
+
+.hp-spinner--on-accent .hp-spinner__ring {
+  border-color: rgba(15, 23, 42, 0.2);
+  border-top-color: var(--hp-active-on);
+}
+
+@keyframes hp-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Print controls */
+.print-controls__field {
+  margin-bottom: 0.75rem;
+}
+
+.print-controls__field:last-child {
+  margin-bottom: 0;
+}
+
+.print-controls__field label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  color: var(--hp-text);
+}
+
+.print-controls__field input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+
+.print-controls__field select {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--hp-border);
+  border-radius: 4px;
+}
+
+/* Print preview pane — below sidebar in z-index so sidebar tooltips win */
+.print-preview-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--hp-preview);
+  position: relative;
+  z-index: 0;
+}
+
+.print-preview-pane__title {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .print-preview-pane {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    padding: 0.5rem 0.65rem 0.75rem;
+  }
+}
+
+.print-preview-pane__placeholder {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--hp-text-muted);
+  max-width: 36rem;
+  line-height: 1.45;
+}
+
+.print-preview-pane__placeholder--corner {
+  max-width: none;
+  margin: 0;
+}
+
+.print-preview-pane__placeholder--building {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+}
+
+.print-preview-pane__placeholder kbd {
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.print-export-status--meta {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hp-border);
+}
+
+.one-up-preview__label {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  text-align: center;
+}
+
+/* Fit the 210mm-wide root into narrow panes; factor set by useFitZoom. */
+.imposition-root {
+  zoom: var(--fit-zoom, 1);
+}
+
+/* On screen, the sheets and their label sit in the middle of the preview. */
+.print-preview-pane .imposition-root {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media print {
+  .imposition-root {
+    zoom: 1 !important;
+  }
+}
+
+/* Heading centred over the sheets, "Hide page numbers" on the same line at the right. */
+.imposition-root__header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.imposition-root__header .one-up-preview__label {
+  grid-column: 2;
+  margin: 0;
+  font-family: "Public Sans", system-ui, sans-serif;
+}
+
+.imposition-root__toggle {
+  grid-column: 3;
+  justify-self: end;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: calc(0.8rem - 1pt);
+  color: #475569;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.imposition-root__toggle:hover {
+  color: #0f172a;
+}
+
+.one-up-preview__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.one-up-preview__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.one-up-preview__num {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.one-up-preview__clone {
+  box-shadow: var(--hp-paper-shadow);
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* On screen, an A4 sheet reads as paper: lifted off the pane with a shadow. */
+.print-preview-pane .imposition-sheet {
+  margin-bottom: 1.25rem;
+  box-shadow: var(--hp-paper-shadow);
+}
+
+/*
+ * A4 one-up: 210×296.8mm (0.2mm under ISO) — matches print.css / worker; Safari blank-page fix.
+ */
+.one-up-preview .pagedjs_page--a4,
+.one-up-preview .pagedjs_page--a4 .pagedjs_sheet {
+  --pagedjs-width: 210mm;
+  --pagedjs-height: 296.8mm;
+  --pagedjs-width-right: 210mm;
+  --pagedjs-height-right: 296.8mm;
+  --pagedjs-width-left: 210mm;
+  --pagedjs-height-left: 296.8mm;
+  --pagedjs-pagebox-width: 210mm;
+  --pagedjs-pagebox-height: 296.8mm;
+  --pagedjs-margin-top: 18mm;
+  --pagedjs-margin-bottom: 12mm;
+  --pagedjs-margin-left: 22mm;
+  --pagedjs-margin-right: 12mm;
+  width: 210mm !important;
+  height: 296.8mm !important;
+  max-width: 210mm;
+  box-sizing: border-box;
+}
+
+.one-up-preview .pagedjs_page--a4 .pagedjs_sheet {
+  width: 210mm !important;
+  height: 296.8mm !important;
+}
+
+.print-preview-pane__tip {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--hp-text-muted);
+  max-width: 420px;
+}
+
+.print-preview-pane__tip-strong {
+  color: var(--hp-danger);
+}
+
+.print-preview-pane__nup-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.print-preview-pane__btn {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  background: var(--hp-accent);
+  color: var(--hp-accent-on);
+  border: 1px solid color-mix(in srgb, var(--hp-accent) 85%, #000);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.print-preview-pane__btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--hp-accent) 88%, #1a1a1a);
+}
+
+.print-preview-pane__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.print-preview-pane__btn--secondary {
+  background: var(--hp-accent-soft);
+  border-color: var(--hp-accent-soft);
+}
+
+.print-preview-pane__btn--secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--hp-accent-soft) 85%, #333);
+}
+
+.print-export-source {
+  position: absolute;
+  left: -99999px;
+  top: 0;
+  visibility: visible;
+}
+
+.pagedjs_pages {
+  position: absolute;
+  left: -99999px;
+  top: 0;
+  /* Keep it renderable for Paged.js measurements, but out of view */
+}
+
+.print-export-status {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--hp-text);
+}
+
+.print-export-status--error {
+  color: var(--hp-danger);
+}
+
+.print-preview-pane__frame-wrapper {
+  flex: 1;
+  min-height: 280px;
+  max-height: 60vh;
+  background: var(--hp-preview);
+  overflow: auto;
+  position: relative;
+}
+
+.print-preview-pane__frame-wrapper--empty {
+  border-radius: 8px;
+  border: 1px solid var(--hp-border);
+  box-shadow: inset 0 1px 2px var(--hp-shadow);
+  /* On small screens the wrapper can be overflow: visible;
+     ensure the hero image never overlaps other app UI. */
+  overflow: hidden;
+  background: var(--hp-card);
+}
+
+.print-preview-pane__content {
+  padding: 1rem;
+  min-height: 280px;
+  background: var(--hp-card);
+}
+
+.print-preview-pane__content--preview {
+  background: var(--hp-preview);
+}
+
+@media (min-width: 769px) {
+  .print-preview-pane__frame-wrapper {
+    max-height: none;
+    min-height: 360px;
+  }
+
+  .print-preview-pane__content {
+    min-height: 360px;
+  }
+}
+
+/* Small screens: preview area shrinks so layout fits */
+@media (max-width: 768px) {
+  .print-preview-pane__frame-wrapper {
+    /* Mobile: let the document scroll; do not clip preview */
+    flex: 0 0 auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .print-preview-pane__content {
+    min-height: 0;
+  }
+
+  /*
+   * Empty state: absolute inset:0 does not contribute to parent height, so the
+   * frame wrapper collapsed and the placeholder drew over the site footer.
+   * Use normal flow on small screens so the wrapper grows with the copy + hero.
+   */
+  .print-preview-pane__frame-wrapper--empty {
+    position: relative;
+    overflow: visible;
+  }
+
+  .print-preview-pane__frame-wrapper--empty .print-preview-pane__empty {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 1.25rem;
+  }
+}
+
+.print-preview-pane__empty,
+.print-preview-pane__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--hp-text-muted);
+  font-size: 0.95rem;
+  padding: 1rem;
+  gap: 0.75rem;
+}
+
+.print-preview-pane__empty-hero {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+
+.print-preview-pane__empty-image {
+  max-width: min(650px, 92%);
+  max-height: min(400px, 55vh);
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+@media (max-width: 768px) {
+  /* On small screens, keep the hero strictly below the instruction text. */
+  .print-preview-pane__empty-hero {
+    flex: 0 0 auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+    min-height: 0;
+  }
+
+  .print-preview-pane__empty-image {
+    max-height: 36vh;
+  }
+}
+
+.print-preview-pane__loading {
+  background: rgba(255, 255, 255, 0.9);
+  align-items: center;
+  justify-content: center;
+}
+
+.print-preview-pane__error {
+  padding: 1rem;
+  color: var(--hp-danger);
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+/* Print: hide app UI, show only content (fallback: original layout if Paged.js fails) */
+@media print {
+  .hinario-publisher__header,
+  .site-footer,
+  .settings-panel,
+  .print-preview-pane__title,
+  .print-preview-pane__placeholder,
+  .print-preview-pane__empty,
+  .print-preview-pane__loading,
+  .print-preview-pane__error {
+    display: none !important;
+  }
+
+  /* Do not print the UI "card" framing around the preview */
+  html,
+  body,
+  .hinario-publisher,
+  .hinario-publisher__container,
+  .print-preview-pane,
+  .print-preview-pane__frame-wrapper,
+  .print-preview-pane__content {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-preview-pane .imposition-sheet {
+    box-shadow: none !important;
+  }
+
+  /* Ensure the PDF page background is plain white */
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .hinario-publisher__layout {
+    display: block !important;
+  }
+
+  /* Remove web-shell sizing/margins that can create blank print space. */
+  html,
+  body {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  .hinario-publisher,
+  #root,
+  .hinario-publisher__container {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  .hinario-publisher__container {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  .print-preview-pane {
+    padding: 0;
+    background: #fff;
+  }
+
+  .print-preview-pane__frame-wrapper {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .print-preview-pane__content {
+    padding: 0;
+  }
+
+  /* Do not print the web intro section */
+  .hinario-publisher__intro {
+    display: none !important;
+  }
+
+  /*
+   * Source HTML is only for the export iframe (pagination). Printing it would
+   * duplicate every booklet page as linear @page flow on top of 4-up / one-up.
+   */
+  .print-export-source {
+    display: none !important;
+  }
+
+  .one-up-preview__label,
+  .imposition-root__hint,
+  .imposition-root__header,
+  .imposition-root > p,
+  .imposition-sheet__label,
+  .imposition-slot__debug-label {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Preview-only app (preview.html), embedded by the import pages.
+ * Single column: upload card on top, preview below. No print options.
+ * ------------------------------------------------------------------------- */
+
+.hinario-preview .hinario-publisher__container {
+  width: min(1200px, calc(100% - 1.5rem));
+  margin: 0.75rem auto;
+  min-height: calc(100vh - 1.5rem);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.hinario-preview__source {
+  margin: 0.85rem 0.85rem 0;
+  background: var(--hp-surface);
+}
+
+.hinario-preview .print-preview-pane {
+  flex: 1;
+  min-height: 0;
+}
+
+.hinario-publisher__lead p,
+.hinario-publisher__lead ul {
+  margin: 0;
+}
+
+.hinario-publisher__lead ul {
+  margin: 0.35rem 0 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hinario-publisher__lead li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.15rem;
+}
+
+.hinario-publisher__lead li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.6em;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: #ffd564;
+}
